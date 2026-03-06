@@ -1,0 +1,5 @@
+$kind: http-request
+description: Exclui um pedido do banco de dados
+url: http://localhost:3000/order/v10089015vdb-01
+method: DELETE
+order: 5000

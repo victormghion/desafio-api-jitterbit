@@ -1,0 +1,5 @@
+$kind: http-request
+description: Obtém os dados de um pedido específico
+url: http://localhost:3000/order/v10089015vdb-01
+method: GET
+order: 2000

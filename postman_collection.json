@@ -1,0 +1,155 @@
+{
+	"info": {
+		"name": "API Jitterbit - Pedidos",
+		"description": "Coleção completa para testar todos os endpoints da API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Criar Pedido",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numeroPedido\": \"v10089015vdb-01\",\n  \"valorTotal\": 10000,\n  \"dataCriacao\": \"2023-07-19T12:24:11.5299601+00:00\",\n  \"items\": [\n    {\n      \"idItem\": \"2434\",\n      \"quantidadeItem\": 1,\n      \"valorItem\": 1000\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/order",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["order"]
+				},
+				"description": "Cria um novo pedido no banco de dados"
+			},
+			"response": []
+		},
+		{
+			"name": "2. Buscar Pedido por Número",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/order/v10089015vdb-01",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["order", "v10089015vdb-01"]
+				},
+				"description": "Obtém os dados de um pedido específico"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Listar Todos os Pedidos",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/order/list",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["order", "list"]
+				},
+				"description": "Lista todos os pedidos cadastrados"
+			},
+			"response": []
+		},
+		{
+			"name": "4. Atualizar Pedido",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numeroPedido\": \"v10089015vdb-01\",\n  \"valorTotal\": 15000,\n  \"dataCriacao\": \"2023-07-19T12:24:11.5299601+00:00\",\n  \"items\": [\n    {\n      \"idItem\": \"2434\",\n      \"quantidadeItem\": 2,\n      \"valorItem\": 1000\n    },\n    {\n      \"idItem\": \"5678\",\n      \"quantidadeItem\": 1,\n      \"valorItem\": 500\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/order/v10089015vdb-01",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["order", "v10089015vdb-01"]
+				},
+				"description": "Atualiza um pedido existente"
+			},
+			"response": []
+		},
+		{
+			"name": "5. Deletar Pedido",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/order/v10089015vdb-01",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["order", "v10089015vdb-01"]
+				},
+				"description": "Exclui um pedido do banco de dados"
+			},
+			"response": []
+		},
+		{
+			"name": "6. Teste Erro - Pedido Duplicado",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numeroPedido\": \"v10089015vdb-01\",\n  \"valorTotal\": 10000,\n  \"dataCriacao\": \"2023-07-19T12:24:11.5299601+00:00\",\n  \"items\": [\n    {\n      \"idItem\": \"2434\",\n      \"quantidadeItem\": 1,\n      \"valorItem\": 1000\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/order",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["order"]
+				},
+				"description": "Testa validação de pedido duplicado (deve retornar 409)"
+			},
+			"response": []
+		},
+		{
+			"name": "7. Teste Erro - Pedido Não Encontrado",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/order/NAOEXISTE",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["order", "NAOEXISTE"]
+				},
+				"description": "Testa busca de pedido inexistente (deve retornar 404)"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}

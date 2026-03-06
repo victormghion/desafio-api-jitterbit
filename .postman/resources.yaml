@@ -1,0 +1,12 @@
+# Use this workspace to collaborate
+workspace:
+  id: 75d8abff-c803-41f6-8b2b-213a5d6c6325
+cloudResources:
+  collections:
+    ..\postman\collections\API Jitterbit - Pedidos: 6c16f725-4608-4cce-a177-ca599b838c28
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

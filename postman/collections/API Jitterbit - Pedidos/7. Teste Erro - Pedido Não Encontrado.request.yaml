@@ -1,0 +1,5 @@
+$kind: http-request
+description: Testa busca de pedido inexistente (deve retornar 404)
+url: http://localhost:3000/order/NAOEXISTE
+method: GET
+order: 7000

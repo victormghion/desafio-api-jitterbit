@@ -1,0 +1,5 @@
+$kind: http-request
+description: Lista todos os pedidos cadastrados
+url: http://localhost:3000/order/list
+method: GET
+order: 3000

@@ -158,19 +158,8 @@ Todos os 8 testes passaram com sucesso:
 
 ---
 
-## 📝 Próximos Passos
-
-Para enviar ao GitHub:
-
-1. Siga as instruções em `INSTRUCOES-GITHUB.md`
-2. Crie um repositório público
-3. Envie os arquivos
-4. Compartilhe o link!
-
----
-
 ## 👨‍💻 Desenvolvido para o Desafio Jitterbit
 
-API completa, profissional e pronta para produção! 🚀
+Victor Marques Ghion API completa, profissional e pronta para produção! 🚀
 
 **Data de conclusão:** 6 de Março de 2026
